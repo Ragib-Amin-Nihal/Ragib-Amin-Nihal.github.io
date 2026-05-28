@@ -1,0 +1,301 @@
+/* ===========================================================
+   Ragib Amin Nihal — academic homepage
+   Refined-minimal academic style. IBM Plex family.
+   =========================================================== */
+
+:root {
+  --bg:        #fbfaf7;   /* warm paper white */
+  --surface:   #ffffff;
+  --text:      #1b1b1a;   /* near-black ink */
+  --muted:     #6c6b64;   /* secondary text */
+  --faint:     #9a988f;   /* tertiary / dates */
+  --accent:    #0d6a60;   /* deep teal */
+  --accent-2:  #0a5048;   /* darker teal (hover) */
+  --line:      #e7e3da;   /* hairline */
+  --tag-bg:    #eef3f1;   /* venue tag background */
+  --award-bg:  #fbf2dd;   /* award highlight */
+  --award-bd:  #e7cf95;
+  --maxw:      760px;
+  --radius:    10px;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "IBM Plex Sans", system-ui, sans-serif;
+  font-size: 16.5px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.wrap {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 72px 28px 96px;
+}
+
+/* ---- entrance animation ---- */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.reveal { opacity: 0; animation: rise .7s cubic-bezier(.2,.7,.2,1) forwards; }
+.d1 { animation-delay: .05s; }
+.d2 { animation-delay: .15s; }
+.d3 { animation-delay: .25s; }
+.d4 { animation-delay: .35s; }
+.d5 { animation-delay: .45s; }
+@media (prefers-reduced-motion: reduce) {
+  .reveal { animation: none; opacity: 1; }
+}
+
+/* ---------- header ---------- */
+.masthead {
+  display: flex;
+  gap: 30px;
+  align-items: center;
+  margin-bottom: 14px;
+}
+.avatar {
+  width: 132px;
+  height: 132px;
+  flex: 0 0 132px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #e9e6dd url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="132" height="132"><rect width="100%25" height="100%25" fill="%23e9e6dd"/><text x="50%25" y="54%25" font-family="sans-serif" font-size="13" fill="%239a988f" text-anchor="middle">photo</text></svg>') center/cover no-repeat;
+  border: 1px solid var(--line);
+}
+.identity h1 {
+  font-family: "IBM Plex Serif", Georgia, serif;
+  font-weight: 600;
+  font-size: 2rem;
+  line-height: 1.1;
+  margin: 0 0 6px;
+  letter-spacing: -0.01em;
+}
+.identity .role {
+  margin: 0;
+  color: var(--muted);
+  font-size: 1rem;
+}
+.identity .tagline {
+  margin: 8px 0 0;
+  color: var(--accent);
+  font-weight: 500;
+  font-size: .95rem;
+}
+
+/* ---------- social links ---------- */
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 22px 0 4px;
+}
+.links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 13px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  text-decoration: none;
+  font-size: .86rem;
+  transition: border-color .18s, color .18s, transform .18s;
+}
+.links a:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+.links svg { width: 15px; height: 15px; display: block; }
+
+/* ---------- sections ---------- */
+hr.rule {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 40px 0;
+}
+section { margin-top: 6px; }
+.section-title {
+  font-family: "IBM Plex Serif", Georgia, serif;
+  font-size: 1.18rem;
+  font-weight: 600;
+  letter-spacing: .01em;
+  margin: 0 0 18px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.section-title::before {
+  content: "";
+  width: 18px;
+  height: 2px;
+  background: var(--accent);
+  display: inline-block;
+}
+
+p.bio { margin: 0 0 16px; }
+p.bio:last-child { margin-bottom: 0; }
+a.inline {
+  color: var(--accent);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(13,106,96,.3);
+  transition: border-color .18s;
+}
+a.inline:hover { border-color: var(--accent); }
+
+/* ---------- news ---------- */
+.news { display: grid; gap: 11px; }
+.news .item {
+  display: grid;
+  grid-template-columns: 92px 1fr;
+  gap: 16px;
+  align-items: baseline;
+}
+.news .date {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: .78rem;
+  color: var(--faint);
+  letter-spacing: -.02em;
+  white-space: nowrap;
+}
+.news .what { margin: 0; }
+.news a { color: var(--accent); text-decoration: none; }
+.news a:hover { text-decoration: underline; }
+
+/* ---------- publications ---------- */
+.pub {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  gap: 22px;
+  padding: 18px 0;
+  border-top: 1px solid var(--line);
+}
+.pub:first-of-type { border-top: 0; }
+.pub .thumb {
+  width: 150px;
+  height: 92px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: #f1efe8 url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="150" height="92"><rect width="100%25" height="100%25" fill="%23f1efe8"/><text x="50%25" y="54%25" font-family="monospace" font-size="11" fill="%23b3b0a6" text-anchor="middle">thumbnail</text></svg>') center/cover no-repeat;
+}
+.pub .ptitle {
+  font-weight: 600;
+  font-size: 1.01rem;
+  margin: 0 0 5px;
+  line-height: 1.35;
+}
+.pub .authors {
+  font-size: .9rem;
+  color: var(--muted);
+  margin: 0 0 8px;
+}
+.pub .authors .me { color: var(--text); font-weight: 600; }
+.pub .meta { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+.venue, .award, .extra {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: .72rem;
+  padding: 3px 9px;
+  border-radius: 6px;
+  letter-spacing: -.01em;
+}
+.venue { background: var(--tag-bg); color: var(--accent-2); }
+.award {
+  background: var(--award-bg);
+  border: 1px solid var(--award-bd);
+  color: #8a6d1e;
+}
+.pub .meta a {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: .72rem;
+  color: var(--accent);
+  text-decoration: none;
+  padding: 3px 4px;
+  border-bottom: 1px solid transparent;
+}
+.pub .meta a:hover { border-bottom-color: var(--accent); }
+.viewall {
+  margin-top: 22px;
+  font-size: .92rem;
+}
+.viewall a { color: var(--accent); text-decoration: none; font-weight: 500; }
+.viewall a:hover { text-decoration: underline; }
+
+/* ---------- experience & awards ---------- */
+.row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 14px;
+  padding: 13px 0;
+  border-top: 1px solid var(--line);
+  align-items: baseline;
+}
+.row:first-of-type { border-top: 0; }
+.row .primary { font-weight: 600; margin: 0; }
+.row .secondary { color: var(--muted); font-size: .92rem; margin: 3px 0 0; }
+.row .when {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: .78rem;
+  color: var(--faint);
+  white-space: nowrap;
+}
+.row.highlight .primary::after {
+  content: "★";
+  color: var(--accent);
+  margin-left: 8px;
+  font-size: .85em;
+}
+
+/* ---------- publications page groups ---------- */
+.group { margin-bottom: 34px; }
+.group h2 {
+  font-family: "IBM Plex Serif", Georgia, serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin: 0 0 4px;
+  color: var(--accent-2);
+}
+.entry {
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+}
+.entry p { margin: 0; }
+.entry .et { font-weight: 600; line-height: 1.4; }
+.entry .ea { font-size: .9rem; color: var(--muted); margin-top: 3px; }
+.entry .ea .me { color: var(--text); font-weight: 600; }
+.entry .em { margin-top: 7px; display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+
+.backlink { display: inline-block; margin-bottom: 26px; font-size: .9rem; color: var(--accent); text-decoration: none; }
+.backlink:hover { text-decoration: underline; }
+
+/* ---------- footer ---------- */
+footer {
+  margin-top: 56px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+  color: var(--faint);
+  font-size: .82rem;
+}
+
+/* ---------- responsive ---------- */
+@media (max-width: 620px) {
+  .wrap { padding: 48px 20px 72px; }
+  .masthead { flex-direction: column; text-align: center; gap: 18px; }
+  .links { justify-content: center; }
+  .identity h1 { font-size: 1.7rem; }
+  .news .item { grid-template-columns: 1fr; gap: 2px; }
+  .pub { grid-template-columns: 1fr; gap: 12px; }
+  .pub .thumb { width: 100%; height: 150px; }
+  .row { grid-template-columns: 1fr; }
+  .row .when { margin-top: 2px; }
+}

@@ -1,0 +1,7 @@
+Thumbnails (any image), exact names:
+task_arithmetic.png
+whale_mil.png
+pecoa.png
+blurry.png
+c2a.png
+bdsl.png

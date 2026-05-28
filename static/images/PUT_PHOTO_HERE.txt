@@ -1,0 +1,3 @@
+Put your photo here as profile.jpg
+Optional: favicon.png
+Publication thumbnails go in the pubs/ subfolder.
