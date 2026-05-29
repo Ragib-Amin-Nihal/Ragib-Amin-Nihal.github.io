@@ -11,14 +11,11 @@ static/
     profile.jpg     <- YOUR PHOTO goes here (square works best, ~400x400px)
     favicon.png     <- optional little tab icon (32x32px)
     pubs/           <- thumbnails for selected publications (see names below)
-  pdfs/
-    cv.pdf          <- YOUR CV goes here
 ```
 
 ## 1. Add your files
 
 **Photo:** save it as `static/images/profile.jpg`.
-**CV:** save it as `static/pdfs/cv.pdf`.
 **Publication thumbnails** (any image, ~600x360px, jpg or png). Save them with these exact names in `static/images/pubs/`:
 
 - `task_arithmetic.png`
